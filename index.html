@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR cultural heritage preservation platfrom</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<!-- Hero Section -->
+<header class="hero" id="home">
+  <!-- Background Image -->
+  <div class="hero-bg"></div>
+
+  <!-- Optional: 3D Model or Video on top -->
+  <video autoplay muted loop playsinline preload="auto" id="hero-video">
+    <source src="assets/hero.mp4" type="video/mp4">
+    Sorry, your browser doesn't support embedded videos.
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="content container">
+    <h1 class="title">"Travel Back In Time...No Ticket Required!"</h1>
+    <p class="tagline"><span class="neon">Experience the Past</span> in Augmented Reality</p>
+
+    <div class="cta-buttons">
+      <button class="cta" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Now</button>
+      
+    </div>
+
+    <div class="badges">
+      <span class="badge">Digital Preservation</span>
+      <span class="badge">3D / AR Replicas</span>
+      <span class="badge">Gamified Learning</span>
+    </div>
+  </div>
+</header>
+
+  <!-- FEATURES SECTION -->
+<section class="features" id="features">
+  <div class="container">
+    <h2 class="neon reveal">Platform Features</h2>
+    <div class="features-grid">
+      
+      <div class="card reveal">
+        <i class="fa-solid fa-database feature-icon"></i>
+        <h4>Digital Preservation / Archive</h4>
+        <p>Safeguarding cultural data in secure, scalable archives.</p>
+      </div>
+
+      <div class="card reveal" id="replicas-card">
+  <i class="fa-solid fa-cube feature-icon"></i>
+  <h4>3D/AR Replicas of Past Form</h4>
+  <p>Rebuild monuments and artifacts for AR/VR experiences.</p>
+
+  <!-- Hidden options (buttons) -->
+  <div id="replicas-options" style="display:none;">
+    <button onclick="openModel('konark')">Konark Sun Temple</button>
+    <button onclick="openModel('barabati')">Barabati Fort</button>
+  </div>
+</div>
+
+      <div class="card reveal" id="user-data-card">
+  <i class="fa-solid fa-users feature-icon"></i>
+  <h4>User-Generated Data (Crowdsourced)</h4>
+  <p>Community-driven heritage documentation.</p>
+
+  <!-- Hidden User Input Form -->
+  <div id="user-data-form" style="display:none; margin-top: 15px; padding: 20px; background: rgba(15,23,32,0.8); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+      <h4 style="margin-bottom:10px; text-align:center; color: var(--neon);">Upload Your Heritage Data</h4>
+      
+      <form id="ugc-form">
+          <!-- Image Upload -->
+          <label style="display:block; margin-bottom:8px;">Upload Image of Temple/Fort:</label>
+          <input type="file" id="ugc-image" accept="image/*" style="margin-bottom:15px; width:100%; padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,0.05);">
+
+          <!-- Text Input -->
+          <label style="display:block; margin-bottom:8px;">Enter Information / Description:</label>
+          <textarea id="ugc-text" placeholder="Describe the heritage site..." style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.05); min-height:120px;"></textarea>
+
+          <!-- Submit Button -->
+          <button type="submit" style="margin-top:15px; width:100%; padding:12px; border:none; border-radius:10px; background: linear-gradient(90deg, var(--neon), var(--accent)); color:#021018; font-weight:700; cursor:pointer;">Submit</button>
+      </form>
+  </div>
+</div>
+      <div class="card reveal" id="virtual-tour-card">
+  <i class="fa-solid fa-vr-cardboard feature-icon"></i>
+  <h4>Immersive Virtual Tours</h4>
+  <p>Explore heritage sites in VR and AR anytime.</p>
+
+  <!-- Hidden AR/QR section -->
+  <div id="virtual-tour-options" style="display:none; margin-top:15px;">
+    <div class="ar-qr-container">
+      <!-- AR Launch Card -->
+      <a href="https://mywebar.com/p/Project_1_vdpvb857i9" target="_blank" rel="noopener noreferrer" class="ar-card">
+        <i class="fa-solid fa-arrows-spin"></i>
+        <h3>Launch AR Experience</h3>
+        <p>Step into a hidden world with immersive Augmented Reality. Rotate, zoom, and explore!</p>
+      </a>
+
+      <!-- QR Code -->
+      <div class="qr-box" onclick="openQR()">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://mywebar.com/p/Project_1_vdpvb857i9" 
+             alt="Scan QR to Explore AR" />
+        <p>Scan to Explore on Mobile</p>
+      </div>
+    </div>
+  </div>
+</div>
+  
+<div class="card reveal" id="storytelling-card">
+  <i class="fa-solid fa-book-open feature-icon"></i>
+  <h4>Storytelling & Narration</h4>
+  <p>Immersive historical storytelling with AR interaction.</p>
+</div>
+
+<!-- Storytelling Overlay -->
+<div id="storytelling-overlay">
+    <span onclick="closeStory()">×</span>
+    <div class="story-container">
+        <!-- 3D Model -->
+        <iframe id="story-3d-model" 
+            src="https://sketchfab.com/models/be4432b8b18b451eb9081e959e348e6e/embed?autospin=1&autostart=1&ui_controls=1" 
+            frameborder="0" 
+            allow="autoplay; fullscreen; vr" 
+            allowfullscreen>
+        </iframe>
+
+        <!-- Scrollable narration -->
+        <div id="story-text">
+            <p>Welcome to the Barabati Fort! Located in Cuttack, Odisha, this magnificent 14th-century fort was built by the Ganga dynasty...</p>
+            <p>Explore its robust defensive walls, intricate gates, and the famous moat that protected it from invaders...</p>
+            <p>Over centuries, Barabati Fort has witnessed battles, royal ceremonies, and the evolution of Odisha's history...</p>
+            <p>Fun Fact: The Barabati Fort was not only a military stronghold but also a center for cultural events, festivals, and local governance...</p>
+        </div>
+    </div>
+</div>
+
+
+  <div class="card reveal" id="heritage-law-card" onclick="toggleLaws()">
+  <i class="fa-solid fa-scale-balanced feature-icon"></i>
+  <h4>Heritage Law / Awareness</h4>
+  <p>Legal awareness and cultural preservation guidelines.</p>
+
+  <!-- Laws Section (Initially hidden) -->
+  <div id="heritage-laws" style="display:none; margin-top:15px;">
+    <div class="law-card">
+      <i class="fa-solid fa-landmark law-icon"></i>
+      <p><strong>Ancient Monuments & Archaeological Sites Act (1958)</strong><br>
+      Protects monuments of national importance & regulates construction near heritage sites.</p>
+    </div>
+
+    <div class="law-card">
+      <i class="fa-solid fa-gavel law-icon"></i>
+      <p><strong>Antiquities & Art Treasures Act (1972)</strong><br>
+      Prevents illegal export, sale, and smuggling of cultural artifacts.</p>
+    </div>
+
+    <div class="law-card">
+      <i class="fa-solid fa-globe law-icon"></i>
+      <p><strong>UNESCO World Heritage Convention</strong><br>
+      International commitment to protect cultural and natural heritage worldwide.</p>
+    </div>
+
+    <div class="law-card">
+      <i class="fa-solid fa-coins law-icon"></i>
+      <p><strong>Indian Treasure Trove Act (1878)</strong><br>
+      Governs discoveries of hidden treasures and ensures proper reporting.</p>
+    </div>
+
+    <div class="law-card">
+      <i class="fa-solid fa-leaf law-icon"></i>
+      <p><strong>Environment Protection Act (1986)</strong><br>
+      Provides safeguards for heritage structures affected by environmental factors.</p>
+    </div>
+  </div>
+</div>
+
+  <!-- Hidden AR/QR section -->
+  <div id="virtual-tour-options" style="display:none; margin-top:15px;">
+    <div class="ar-qr-container">
+      <!-- AR Launch Card -->
+      <a href="https://mywebar.com/p/Project_1_vdpvb857i9" target="_blank" rel="noopener noreferrer" class="ar-card">
+        <i class="fa-solid fa-arrows-spin"></i>
+        <h3>Launch AR Experience</h3>
+        <p>Step into a hidden world with immersive Augmented Reality. Rotate, zoom, and explore!</p>
+      </a>
+
+      <!-- QR Code -->
+      <div class="qr-box" onclick="openQR()">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://mywebar.com/p/Project_1_vdpvb857i9" 
+             alt="Scan QR to Explore AR" />
+        <p>Scan to Explore on Mobile</p>
+      </div>
+    </div>
+  </div>
+</div>
+      
+      <div class="features-row">
+  <div class="card reveal">
+        <i class="fa-solid fa-gamepad feature-icon"></i>
+        <h4>Gamified Learning</h4>
+        <p>Engaging AR heritage games for younger audiences.</p>
+      </div>
+      
+
+
+  <div class="card reveal">
+    <i class="fa-solid fa-location-dot feature-icon"></i>
+    <h4>Location Based Heritage</h4>
+    <p>Discover heritage sites based on your location.</p>
+  </div>
+</div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Fullscreen / overlay container -->
+<div id="model-overlay" class="model-overlay">
+  <span onclick="closeModel()">&times;</span>
+  <div id="overlay-container"></div>
+</div>
+
+</section>
+<!-- Heritage Location Map Overlay -->
+<div id="map-overlay" class="model-overlay">
+  <span onclick="closeMap()">&times;</span>
+  <div id="map-container" style="width: 80vw; height: 80vh; border-radius: 12px; overflow: hidden;">
+    <!-- Google Maps iframe placeholder -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.123456!2d85.828046!3d20.913389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19b8b8b8b8b8b%3A0x8b8b8b8b8b8b8b8b!2sKonark%20Sun%20Temple!5e0!3m2!1sen!2sin!4v1695792000000!5m2!1sen!2sin"
+      width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+<!-- Gamified Learning Quiz Overlay -->
+<div id="quiz-overlay" class="model-overlay">
+  <span onclick="closeQuiz()">&times;</span>
+  <div class="quiz-container">
+    <h2>Barabati Fort Quiz</h2>
+    <form id="quiz-form">
+      <div class="quiz-question">
+        <p>1. Barabati Fort is located in which Indian state?</p>
+        <label><input type="radio" name="q1" value="odisha"> Odisha</label><br>
+        <label><input type="radio" name="q1" value="bihar"> Bihar</label><br>
+        <label><input type="radio" name="q1" value="rajasthan"> Rajasthan</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. Which dynasty built the Barabati Fort?</p>
+        <label><input type="radio" name="q2" value="ganga"> Ganga Dynasty</label><br>
+        <label><input type="radio" name="q2" value="mughal"> Mughal Dynasty</label><br>
+        <label><input type="radio" name="q2" value="maratha"> Maratha Empire</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. What was a unique feature of Barabati Fort?</p>
+        <label><input type="radio" name="q3" value="moat"> A wide protective moat</label><br>
+        <label><input type="radio" name="q3" value="palace"> A golden palace</label><br>
+        <label><input type="radio" name="q3" value="tower"> Tall watch towers</label>
+      </div>
+
+      <button type="submit" class="quiz-submit">Submit Quiz</button>
+    </form>
+    <div id="quiz-result"></div>
+  </div>
+</div>
+
+
+  <!-- About -->
+  <section class="about container">
+    <div class="about-inner">
+      <div class="about-text glass-panel reveal">
+        <h3>Our Mission</h3>
+        <p>To preserve and share cultural heritage using AR — empowering communities, engaging youth, and protecting stories.</p>
+        
+      </div>
+      <div class="about-media glass-panel reveal">
+        <h4>Augmented Reality Insights</h4>
+        <p>3D scanning • Story layers • Community notes</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+   
+
+  <!-- Contact -->
+  <section class="contact container">
+    <h2>Share your Experience...!</h2>
+    <form onsubmit="event.preventDefault(); handleSubmit();">
+      <div>
+        <input id="name" placeholder="Your name" required />
+        <input id="email" type="email" placeholder="Email address" required />
+        <textarea id="message" placeholder="Your message"></textarea>
+      </div>
+      <div>
+        <button class="submit" type="submit">Send Message</button>
+        <p class="muted">Or email: <a href="mailto:hello@arheritage.org">hello@arheritage.org</a></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="container">
+    <p>&copy; <span id="year"></span> AR Cultural Heritage Preservation Platform</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
